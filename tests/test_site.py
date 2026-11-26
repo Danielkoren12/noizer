@@ -34,7 +34,7 @@ class SiteTests(unittest.TestCase):
         self.assertEqual(page.locator('html').get_attribute('lang'), 'he')
         self.assertEqual(page.locator('html').get_attribute('dir'), 'rtl')
         self.assertEqual(page.locator('h1').count(), 1)
-        self.assertEqual(page.locator('main > section').count(), 4)
+        self.assertEqual(page.locator('main > section').count(), 5)
         self.assertIn('YouTube Shorts', page.locator('.hero-description').inner_text())
         self.assertIn('תשלום לפי צפיות', page.locator('.hero-description').inner_text())
         self.assertIn('NOIZER', page.title())

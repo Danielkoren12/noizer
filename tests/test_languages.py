@@ -35,7 +35,7 @@ class LanguageTests(unittest.TestCase):
         self.assertEqual(page.locator('html').get_attribute('dir'), 'ltr')
         self.assertIn('Your brand.', page.locator('h1').text_content())
         self.assertIn('payment based on views', page.locator('.hero-description').inner_text())
-        self.assertEqual(page.locator('main > section').count(), 4)
+        self.assertEqual(page.locator('main > section').count(), 5)
         self.assertEqual(page.locator('.faq-answers details').count(), 5)
         self.assertNotRegex(page.locator('body').inner_text().replace('עברית', ''), r'[\u0590-\u05ff]')
         for link in page.locator('[data-contact]').all():
