@@ -65,7 +65,8 @@ class SiteTests(unittest.TestCase):
         with urllib.request.urlopen(URL + 'sitemap.xml') as response:
             sitemap = ET.fromstring(response.read())
         ns = {'s': 'http://www.sitemaps.org/schemas/sitemap/0.9'}
-        self.assertEqual([el.text for el in sitemap.findall('s:url/s:loc', ns)], [canonical, canonical + 'en/', canonical + 'partnership-ads/', canonical + 'en/partnership-ads/'])
+        paths = ['', 'en/', 'partnership-ads/', 'en/partnership-ads/', 'site-information/', 'en/site-information/']
+        self.assertEqual([el.text for el in sitemap.findall('s:url/s:loc', ns)], [canonical + path for path in paths])
         with urllib.request.urlopen(URL + 'robots.txt') as response:
             robots = response.read().decode()
         self.assertIn('Allow: /', robots)
@@ -111,8 +112,10 @@ class SiteTests(unittest.TestCase):
         self.assertEqual(page.locator('.spray-first').evaluate('(el) => getComputedStyle(el).animationName'), 'none')
         another = self.page()
         another.goto(URL)
+        another.locator('#skip-animation').focus()
         another.emulate_media(reduced_motion='reduce')
         another.wait_for_function("!document.querySelector('#spray-art').classList.contains('spraying')")
+        self.assertTrue(another.locator('.hero-actions a').first.evaluate('(link) => link === document.activeElement'))
 
     def test_spray_character_tracks_text_and_stops_on_skip_and_reduced_motion(self):
         page = self.page()

@@ -129,6 +129,9 @@ async function startSpray() {
 
 function finishSpray() {
   if (!sprayArt) return;
+  if (document.activeElement === skipAnimation) {
+    document.querySelector('.hero-actions a').focus({ preventScroll: true });
+  }
   introRun++;
   cancelAnimationFrame(characterFrame);
   sprayArt.classList.remove('spraying');
@@ -159,8 +162,8 @@ document.fonts.ready.then(() => {
   if (sprayArt?.classList.contains('spraying')) measureCharacterPath();
 });
 skipAnimation?.addEventListener('click', () => {
-  finishSpray();
   document.querySelector('.hero-actions a').focus({ preventScroll: true });
+  finishSpray();
 });
 motionPreference.addEventListener('change', (event) => {
   if (event.matches) finishSpray();
