@@ -91,7 +91,8 @@ class SiteTests(BrowserTestCase):
             sitemap = ET.fromstring(response.read())
         ns = {'s': 'http://www.sitemaps.org/schemas/sitemap/0.9'}
         paths = ['', 'en/', 'partnership-ads/', 'en/partnership-ads/', 'ugc/', 'en/ugc/',
-                 'site-information/', 'en/site-information/']
+                 'site-information/', 'en/site-information/',
+                 'guides/choose-content-creators/', 'en/guides/choose-content-creators/']
         self.assertEqual([el.text for el in sitemap.findall('s:url/s:loc', ns)], [canonical + path for path in paths])
         with urllib.request.urlopen(URL + 'robots.txt') as response:
             robots = response.read().decode()

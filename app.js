@@ -144,6 +144,8 @@ const copy = language === 'en'
   ? {
       emailCopied: 'Email address copied',
       emailCopyError: 'Copy is unavailable. Select and copy the email address.',
+      briefCopied: 'Brief template copied',
+      briefCopyError: 'Select the template text and copy it manually.',
       name: 'Name',
       brief: 'Brief',
       subject: 'NOIZER campaign inquiry'
@@ -151,6 +153,8 @@ const copy = language === 'en'
   : {
       emailCopied: 'כתובת המייל הועתקה',
       emailCopyError: 'אפשר לסמן את כתובת המייל ולהעתיק אותה ידנית.',
+      briefCopied: 'תבנית הבריף הועתקה',
+      briefCopyError: 'אפשר לסמן את הטקסט ולהעתיק אותו ידנית.',
       name: 'שם',
       brief: 'בריף',
       subject: 'NOIZER | פנייה לקמפיין'
@@ -175,17 +179,29 @@ if (form) {
   form.hidden = false;
 }
 
-const copyButton = document.querySelector('#copy-email');
-if (copyButton && navigator.clipboard?.writeText) {
-  copyButton.hidden = false;
-  copyButton.addEventListener('click', async () => {
-    const status = document.querySelector('#copy-status');
+function bindCopy(button, status, text, messages) {
+  if (!button || !navigator.clipboard?.writeText) return;
+  button.hidden = false;
+  button.addEventListener('click', async () => {
     try {
-      await navigator.clipboard.writeText(email);
-      status.textContent = copy.emailCopied;
+      await navigator.clipboard.writeText(text);
+      status.textContent = messages.success;
     } catch {
-      status.textContent = copy.emailCopyError;
+      status.textContent = messages.error;
     }
+  });
+}
+
+bindCopy(document.querySelector('#copy-email'), document.querySelector('#copy-status'), email, {
+  success: copy.emailCopied,
+  error: copy.emailCopyError
+});
+
+const briefTemplate = document.querySelector('#guide-brief');
+if (briefTemplate) {
+  bindCopy(document.querySelector('#copy-brief'), document.querySelector('#brief-copy-status'), briefTemplate.textContent, {
+    success: copy.briefCopied,
+    error: copy.briefCopyError
   });
 }
 

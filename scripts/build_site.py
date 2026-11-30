@@ -8,6 +8,7 @@ PUBLIC_FILES = [
     'index.html', 'en/index.html',
     'partnership-ads/index.html', 'en/partnership-ads/index.html',
     'ugc/index.html', 'en/ugc/index.html',
+    'guides/choose-content-creators/index.html', 'en/guides/choose-content-creators/index.html',
     'site-information/index.html', 'en/site-information/index.html',
     'styles.css', 'app.js', 'robots.txt', 'sitemap.xml', '_redirects',
 ]

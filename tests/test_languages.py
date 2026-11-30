@@ -6,7 +6,9 @@ from urllib.parse import urljoin, urlsplit
 from playwright.sync_api import expect
 import test_site
 
-PATHS = ('', 'partnership-ads/', 'ugc/', 'site-information/')
+NAV_PATHS = ('', 'partnership-ads/', 'ugc/')
+GUIDE = 'guides/choose-content-creators/'
+PATHS = (*NAV_PATHS, 'site-information/', GUIDE)
 DOMAIN = 'https://noizer.co.il/'
 
 
@@ -29,7 +31,7 @@ class LanguageTests(test_site.BrowserTestCase):
                             self.assertEqual(page.locator('html').get_attribute('dir'), direction)
                             self.assertEqual(page.locator('h1').count(), 1)
                             self.assertTrue(page.evaluate('document.documentElement.scrollWidth <= innerWidth'))
-                            if route != 'site-information/':
+                            if route in NAV_PATHS:
                                 expect(page.locator('.hero-actions .button')).to_be_visible()
                                 expect(page.locator('.hero-actions .creator-link')).to_be_visible()
                                 self.assertEqual(page.locator('.main-nav [aria-current=page]').get_attribute('href'),
@@ -58,7 +60,7 @@ class LanguageTests(test_site.BrowserTestCase):
                     self.assertEqual(alternate.get_attribute('href'), DOMAIN + localized + route)
                 self.assertEqual(page.locator('.main-nav a').evaluate_all(
                     '(links) => links.map(link => link.getAttribute("href"))'),
-                    ['/' + prefix + entry for entry in PATHS[:-1]])
+                    ['/' + prefix + entry for entry in NAV_PATHS])
                 self.assertEqual(page.locator('.footer-contact a[href^=mailto]').get_attribute('href'),
                                  'mailto:daniel@noizer.co.il')
                 self.assertEqual(page.locator('.footer-contact a[href^="https://wa.me/"]').get_attribute('href'),
@@ -77,6 +79,19 @@ class LanguageTests(test_site.BrowserTestCase):
                         checked[parts.path] = response.text()
                     if parts.fragment:
                         self.assertIn(f'id="{parts.fragment}"', checked[parts.path], href)
+
+    def test_guide_link_brief_and_contact(self):
+        page = self.page(permissions=['clipboard-read', 'clipboard-write'], reduced_motion='reduce')
+        for prefix in ('', 'en/'):
+            self.assertTrue(page.goto(test_site.URL + prefix).ok)
+            page.locator('.related-guide a').click()
+            self.assertEqual(page.url, test_site.URL + prefix + GUIDE)
+            template = page.locator('#guide-brief').text_content()
+            page.locator('#copy-brief').click()
+            expect(page.locator('#brief-copy-status')).not_to_be_empty()
+            self.assertEqual(page.evaluate('navigator.clipboard.readText()'), template)
+            page.locator('.guide-contact').click()
+            self.assertEqual(page.url, test_site.URL + prefix + '#contact')
 
     def test_legacy_fragments_are_preserved(self):
         page = self.page(java_script_enabled=False, reduced_motion='reduce')
