@@ -2,37 +2,7 @@
 
 // Each language is a real HTML page; only interactive messages are localized here.
 const language = document.documentElement.lang === 'en' ? 'en' : 'he';
-const interfaceCopy = {
-  "he": {
-    "hideBanner": "הסתירו את הבאנר",
-    "showBanner": "הציגו את הבאנר",
-    "bannerVisible": "הבאנר מוצג בסרטונים",
-    "bannerHidden": "התוכן מוצג ללא הבאנר",
-    "playVideo": "הפעילו סרטון",
-    "pauseVideo": "עצרו סרטון",
-    "unmuteVideo": "הפעילו קול בסרטון",
-    "muteVideo": "כבו קול בסרטון",
-    "videoError": "לא ניתן לנגן כרגע. נסו שוב.",
-    "emailCopied": "כתובת הדוא״ל הועתקה",
-    "emailCopyError": "לא ניתן להעתיק אוטומטית. אפשר לסמן ולהעתיק את הכתובת."
-  },
-  "en": {
-    "hideBanner": "Hide the banner",
-    "showBanner": "Show the banner",
-    "bannerVisible": "The banners are visible in the videos",
-    "bannerHidden": "The videos are shown without banners",
-    "playVideo": "Play video",
-    "pauseVideo": "Pause video",
-    "unmuteVideo": "Unmute video",
-    "muteVideo": "Mute video",
-    "videoError": "The video could not be played. Please try again.",
-    "emailCopied": "Email address copied",
-    "emailCopyError": "Unable to copy automatically. Select and copy the email address."
-  }
-};
-const copy = interfaceCopy[language];
-
-// No analytics, cookies, form submission or external requests.
+// Contact data stays in the browser until the visitor sends the email draft.
 const motionPreference = window.matchMedia('(prefers-reduced-motion: reduce)');
 const sprayArt = document.querySelector('#spray-art');
 const skipAnimation = document.querySelector('#skip-animation');
@@ -169,76 +139,41 @@ motionPreference.addEventListener('change', (event) => {
   if (event.matches) finishSpray();
 });
 
-// Banner visibility is independent of video playback.
-const bannerToggle = document.querySelector('#banner-toggle');
-const examples = document.querySelector('#examples');
-if (bannerToggle) bannerToggle.hidden = false;
-bannerToggle?.addEventListener('click', () => {
-  const visible = bannerToggle.getAttribute('aria-pressed') !== 'true';
-  bannerToggle.setAttribute('aria-pressed', String(visible));
-  examples.classList.toggle('no-banners', !visible);
-  document.querySelector('#toggle-label').textContent = visible ? copy.hideBanner : copy.showBanner;
-  document.querySelector('#toggle-status').textContent = visible ? copy.bannerVisible : copy.bannerHidden;
-  examples.querySelectorAll('.mock-banner').forEach((banner) => {
-    banner.setAttribute('aria-hidden', String(!visible));
-  });
-});
-
-// Native controls remain available without JavaScript. Custom controls avoid
-// covering the banner and never start playback or sound without a visitor action.
-const creatorVideos = [...document.querySelectorAll('.creator-video')];
-creatorVideos.forEach((video, index) => {
-  const frame = video.closest('.demo-frame');
-  const play = frame.querySelector('.video-play');
-  const sound = frame.querySelector('.video-sound');
-  const status = frame.querySelector('.video-status');
-  video.controls = false;
-  frame.querySelector('.video-controls').hidden = false;
-  const syncPlay = () => {
-    play.dataset.playing = String(!video.paused);
-    play.setAttribute('aria-label', `${video.paused ? copy.playVideo : copy.pauseVideo} ${index + 1}`);
-  };
-  play.addEventListener('click', async () => {
-    status.textContent = '';
-    if (!video.paused) { video.pause(); return; }
-    try {
-      await video.play();
-    } catch {
-      status.textContent = copy.videoError;
-    }
-  });
-  sound.addEventListener('click', () => {
-    video.muted = !video.muted;
-  });
-  video.addEventListener('volumechange', () => {
-    sound.setAttribute('aria-pressed', String(!video.muted));
-    sound.setAttribute('aria-label', `${video.muted ? copy.unmuteVideo : copy.muteVideo} ${index + 1}`);
-  });
-  video.addEventListener('play', () => {
-    creatorVideos.forEach(other => { if (other !== video) other.pause(); });
-    syncPlay();
-  });
-  video.addEventListener('pause', syncPlay);
-  video.addEventListener('ended', syncPlay);
-});
-document.addEventListener('visibilitychange', () => {
-  if (document.hidden) creatorVideos.forEach(video => video.pause());
-});
-
 const email = 'daniel@noizer.co.il';
-const contactRoutes = language === 'en' ? {
-  partnership: { subject: 'NOIZER — Partnership Ads inquiry', body: 'Hi NOIZER,\nWe’d like to hear about a Partnership Ads campaign with multiple creators.\n\nBrand / agency name:\nContact name:\nTell us about your brief and campaign goal:\n' },
-  brands: { subject: 'NOIZER — Brand or agency inquiry', body: 'Hi NOIZER,\nWe’d like to hear about a banner campaign.\n\nBrand / agency name:\nContact name:\nTell us about your campaign:\n' },
-  creators: { subject: 'NOIZER — Creator inquiry', body: 'Hi NOIZER,\nWe’d like to join the creator house.\n\nName:\nInstagram / YouTube profile link:\nTell us about your content:\n' }
-} : {
-  partnership: { subject: 'NOIZER — פנייה בנושא Partnership Ads', body: 'היי NOIZER,\nנרצה לשמוע על קמפיין Partnership Ads עם כמה יוצרים.\n\nשם המותג / המשרד:\nשם איש / אשת הקשר:\nקצת על הבריף ומטרת הקמפיין:\n' },
-  brands: { subject: 'NOIZER — פנייה ממותג או משרד פרסום', body: 'היי NOIZER,\nנרצה לשמוע על קמפיין באנרים.\n\nשם המותג / המשרד:\nשם איש / אשת הקשר:\nקצת על הקמפיין:\n' },
-  creators: { subject: 'NOIZER — הצטרפות יוצר/ת תוכן', body: 'היי NOIZER,\nנרצה להצטרף לבית היוצרים.\n\nשם:\nקישור לפרופיל Instagram / YouTube:\nקצת על התוכן שלנו:\n' }
-};
-document.querySelectorAll('[data-contact]').forEach((link) => {
-  const route = contactRoutes[link.dataset.contact];
-  link.href = `mailto:${email}?subject=${encodeURIComponent(route.subject)}&body=${encodeURIComponent(route.body)}`;
-});
+const copy = language === 'en'
+  ? {
+      emailCopied: 'Email address copied',
+      emailCopyError: 'Copy is unavailable. Select and copy the email address.',
+      name: 'Name',
+      brief: 'Brief',
+      subject: 'NOIZER campaign inquiry'
+    }
+  : {
+      emailCopied: 'כתובת המייל הועתקה',
+      emailCopyError: 'אפשר לסמן את כתובת המייל ולהעתיק אותה ידנית.',
+      name: 'שם',
+      brief: 'בריף',
+      subject: 'NOIZER | פנייה לקמפיין'
+    };
+
+const form = document.querySelector('#contact-form');
+if (form) {
+  const service = form.elements.namedItem('service');
+  const requested = new URLSearchParams(window.location.search).get('service');
+  if ([...service.options].some(option => option.value === requested)) {
+    service.value = requested;
+  }
+
+  form.addEventListener('submit', event => {
+    event.preventDefault();
+    const fields = new FormData(form);
+    const serviceLabel = service.selectedOptions[0].textContent;
+    const subject = `${copy.subject} | ${serviceLabel}`;
+    const body = `${copy.name}: ${fields.get('name')}\n\n${copy.brief}:\n${fields.get('brief')}`;
+    window.location.href = `mailto:${email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+  });
+  form.hidden = false;
+}
 
 const copyButton = document.querySelector('#copy-email');
 if (copyButton && navigator.clipboard?.writeText) {
@@ -254,16 +189,4 @@ if (copyButton && navigator.clipboard?.writeText) {
   });
 }
 
-// Content is always visible. Observers only add a small one-time settling motion.
-if ('IntersectionObserver' in window && !motionPreference.matches) {
-  const observer = new IntersectionObserver((entries) => {
-    entries.forEach((entry) => {
-      if (entry.isIntersecting) {
-        entry.target.classList.add('arriving');
-        observer.unobserve(entry.target);
-      }
-    });
-  }, { threshold: 0.18 });
-  document.querySelectorAll('.how-heading, .contact-heading').forEach((heading) => observer.observe(heading));
-}
 document.querySelector('#year').textContent = String(new Date().getFullYear());

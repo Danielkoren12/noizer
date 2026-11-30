@@ -2,40 +2,56 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
     <loc>https://noizer.co.il/</loc>
-    <lastmod>2026-11-09</lastmod>
+    <lastmod>2026-11-30</lastmod>
     <xhtml:link rel="alternate" hreflang="he" href="https://noizer.co.il/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://noizer.co.il/en/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://noizer.co.il/"/>
   </url>
   <url>
     <loc>https://noizer.co.il/en/</loc>
-    <lastmod>2026-11-09</lastmod>
+    <lastmod>2026-11-30</lastmod>
     <xhtml:link rel="alternate" hreflang="he" href="https://noizer.co.il/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://noizer.co.il/en/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://noizer.co.il/"/>
   </url>
   <url>
     <loc>https://noizer.co.il/partnership-ads/</loc>
-    <lastmod>2026-11-09</lastmod>
+    <lastmod>2026-11-30</lastmod>
     <xhtml:link rel="alternate" hreflang="he" href="https://noizer.co.il/partnership-ads/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://noizer.co.il/en/partnership-ads/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://noizer.co.il/partnership-ads/"/>
   </url>
   <url>
     <loc>https://noizer.co.il/en/partnership-ads/</loc>
-    <lastmod>2026-11-09</lastmod>
+    <lastmod>2026-11-30</lastmod>
     <xhtml:link rel="alternate" hreflang="he" href="https://noizer.co.il/partnership-ads/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://noizer.co.il/en/partnership-ads/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://noizer.co.il/partnership-ads/"/>
   </url>
   <url>
+    <loc>https://noizer.co.il/ugc/</loc>
+    <lastmod>2026-11-30</lastmod>
+    <xhtml:link rel="alternate" hreflang="he" href="https://noizer.co.il/ugc/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://noizer.co.il/en/ugc/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://noizer.co.il/ugc/"/>
+  </url>
+  <url>
+    <loc>https://noizer.co.il/en/ugc/</loc>
+    <lastmod>2026-11-30</lastmod>
+    <xhtml:link rel="alternate" hreflang="he" href="https://noizer.co.il/ugc/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://noizer.co.il/en/ugc/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://noizer.co.il/ugc/"/>
+  </url>
+  <url>
     <loc>https://noizer.co.il/site-information/</loc>
+    <lastmod>2026-11-30</lastmod>
     <xhtml:link rel="alternate" hreflang="he" href="https://noizer.co.il/site-information/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://noizer.co.il/en/site-information/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://noizer.co.il/site-information/"/>
   </url>
   <url>
     <loc>https://noizer.co.il/en/site-information/</loc>
+    <lastmod>2026-11-30</lastmod>
     <xhtml:link rel="alternate" hreflang="he" href="https://noizer.co.il/site-information/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://noizer.co.il/en/site-information/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://noizer.co.il/site-information/"/>
