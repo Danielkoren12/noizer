@@ -167,6 +167,18 @@ svg { display: block; }
 .hero-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 20px; margin-top: 20px; }
 .creator-link { font-size: 14px; font-weight: 500; }
 
+.client-strip-content {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 6px 24px;
+  border-top: 1px solid var(--line);
+  padding-block: 16px 20px;
+}
+.client-strip h2 { font-size: 1rem; }
+.client-strip p { color: var(--subtle); }
+.client-strip strong { color: var(--ink); font-weight: 600; }
+
 .services { background: var(--wash); padding-block: clamp(32px, 5vw, 70px); }
 .campaign-contact :focus-visible { outline-color: white; }
 .services h2, .campaign-contact h2, .service-steps h2, .ugc-formats h2, .usage-note h2, .service-faq h2 {

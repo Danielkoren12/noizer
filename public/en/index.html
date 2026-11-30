@@ -79,7 +79,10 @@
         {
           "@id": "https://noizer.co.il/en/ugc/#service"
         }
-      ]
+      ],
+      "hasPart": {
+        "@id": "https://noizer.co.il/en/#clients"
+      }
     },
     {
       "@type": "Service",
@@ -100,6 +103,22 @@
       "provider": {
         "@id": "https://noizer.co.il/#noizer"
       }
+    },
+    {
+      "@type": "WebPageElement",
+      "@id": "https://noizer.co.il/en/#clients",
+      "name": "Brands we work with",
+      "description": "Charlie Banana is a NOIZER client.",
+      "inLanguage": "en",
+      "mentions": {
+        "@id": "https://noizer.co.il/#charlie-banana"
+      }
+    },
+    {
+      "@type": "Brand",
+      "@id": "https://noizer.co.il/#charlie-banana",
+      "name": "Charlie Banana",
+      "url": "https://www.charliebanana.com/"
     }
   ]
 }
@@ -170,6 +189,12 @@
         <div class="animation-controls">
           <button class="skip-animation" id="skip-animation" type="button" hidden>Skip animation <svg class="inline-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 5 5 19M5 5v14h14"/></svg></button>
         </div>
+      </div>
+    </section>
+    <section class="client-strip shell" id="clients" aria-labelledby="clients-title">
+      <div class="client-strip-content">
+        <h2 id="clients-title">Brands we work with</h2>
+        <p><strong><bdi lang="en">Charlie Banana</bdi></strong> is a NOIZER client.</p>
       </div>
     </section>
     <section class="services" aria-labelledby="services-title">

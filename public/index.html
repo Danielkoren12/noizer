@@ -79,7 +79,10 @@
         {
           "@id": "https://noizer.co.il/ugc/#service"
         }
-      ]
+      ],
+      "hasPart": {
+        "@id": "https://noizer.co.il/#clients"
+      }
     },
     {
       "@type": "Service",
@@ -100,6 +103,22 @@
       "provider": {
         "@id": "https://noizer.co.il/#noizer"
       }
+    },
+    {
+      "@type": "WebPageElement",
+      "@id": "https://noizer.co.il/#clients",
+      "name": "מותגים שעושים איתנו רעש",
+      "description": "Charlie Banana היא לקוחה של NOIZER.",
+      "inLanguage": "he",
+      "mentions": {
+        "@id": "https://noizer.co.il/#charlie-banana"
+      }
+    },
+    {
+      "@type": "Brand",
+      "@id": "https://noizer.co.il/#charlie-banana",
+      "name": "Charlie Banana",
+      "url": "https://www.charliebanana.com/"
     }
   ]
 }
@@ -170,6 +189,12 @@
         <div class="animation-controls">
           <button class="skip-animation" id="skip-animation" type="button" hidden>דלגו על האנימציה <svg class="inline-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 5 5 19M5 5v14h14"/></svg></button>
         </div>
+      </div>
+    </section>
+    <section class="client-strip shell" id="clients" aria-labelledby="clients-title">
+      <div class="client-strip-content">
+        <h2 id="clients-title">מותגים שעושים איתנו רעש</h2>
+        <p><strong><bdi lang="en">Charlie Banana</bdi></strong> היא לקוחה של NOIZER.</p>
       </div>
     </section>
     <section class="services" aria-labelledby="services-title">

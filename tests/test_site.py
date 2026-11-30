@@ -35,7 +35,7 @@ class SiteTests(BrowserTestCase):
         self.assertEqual(page.locator('html').get_attribute('lang'), 'he')
         self.assertEqual(page.locator('html').get_attribute('dir'), 'rtl')
         self.assertEqual(page.locator('h1').count(), 1)
-        self.assertEqual(page.locator('main > section').count(), 3)
+        self.assertEqual(page.locator('main > section').count(), 4)
         self.assertEqual(page.locator('h1').text_content(), 'קמפיינים עם יוצרי תוכן')
         self.assertIn('Partnership Ads', page.locator('.hero-description').inner_text())
         self.assertIn('יותר מ 100 יוצרי תוכן', page.locator('.hero-description').inner_text())
@@ -49,6 +49,27 @@ class SiteTests(BrowserTestCase):
             target = link.get_attribute('href')
             if target != '#':
                 self.assertEqual(page.locator(target).count(), 1)
+
+    def test_client_section_matches_search_metadata_in_both_languages(self):
+        page = self.page(java_script_enabled=False, reduced_motion='reduce')
+        for prefix, language in (('', 'he'), ('en/', 'en')):
+            with self.subTest(language=language):
+                self.assertTrue(page.goto(URL + prefix).ok)
+                section = page.locator('#clients')
+                expect(section).to_be_visible()
+                data = json.loads(page.locator('script[type="application/ld+json"]').text_content())
+                graph = {entry['@id']: entry for entry in data['@graph']}
+                canonical = page.locator('link[rel="canonical"]').get_attribute('href')
+                page_info = graph[canonical + '#page']
+                self.assertEqual(page_info['hasPart']['@id'], canonical + '#clients')
+                client_info = graph[page_info['hasPart']['@id']]
+                self.assertEqual(client_info['inLanguage'], language)
+                self.assertEqual(client_info['name'], section.locator('h2').text_content())
+                self.assertEqual(client_info['description'], section.locator('p').text_content())
+                brand = graph[client_info['mentions']['@id']]
+                self.assertEqual(brand['name'], 'Charlie Banana')
+                self.assertEqual(brand['name'], section.locator('bdi').text_content())
+                self.assertEqual(brand['url'], 'https://www.charliebanana.com/')
 
     def test_search_metadata_sitemap_and_crawl_access(self):
         page = self.page(java_script_enabled=False)
