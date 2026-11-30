@@ -170,14 +170,14 @@ svg { display: block; }
 .client-strip-content {
   display: flex;
   flex-wrap: wrap;
-  align-items: baseline;
-  gap: 6px 24px;
+  align-items: center;
+  justify-content: center;
+  gap: 10px clamp(22px, 4vw, 52px);
   border-top: 1px solid var(--line);
-  padding-block: 16px 20px;
+  padding-block: 16px 22px;
 }
-.client-strip h2 { font-size: 1rem; }
-.client-strip p { color: var(--subtle); }
-.client-strip strong { color: var(--ink); font-weight: 600; }
+.client-strip h2 { font-size: 1rem; color: var(--subtle); }
+.client-strip img { display: block; width: clamp(128px, 12vw, 170px); height: auto; }
 
 .services { background: var(--wash); padding-block: clamp(32px, 5vw, 70px); }
 .campaign-contact :focus-visible { outline-color: white; }
@@ -185,6 +185,7 @@ svg { display: block; }
   font-size: clamp(26px, 3vw, 42px);
 }
 .legacy-anchor { display: block; }
+.service-intro { max-width: 65ch; margin-top: 12px; color: var(--subtle); }
 .service-list {
   display: grid;
   grid-template-columns: 1.45fr 1fr;
@@ -309,6 +310,7 @@ svg { display: block; }
     padding-block: 22px 26px;
   }
   .hero h1, .campaign-hero h1 { font-size: clamp(32px, 7.8vw, 48px); }
+  .client-strip-content { flex-direction: column; gap: 6px; text-align: center; }
   .service-list, .campaign-contact,
   .service-steps ol, .ugc-formats ul, .usage-note, .service-faq { grid-template-columns: 1fr; }
 }

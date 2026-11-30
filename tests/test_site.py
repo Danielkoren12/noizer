@@ -36,7 +36,7 @@ class SiteTests(BrowserTestCase):
         self.assertEqual(page.locator('html').get_attribute('dir'), 'rtl')
         self.assertEqual(page.locator('h1').count(), 1)
         self.assertEqual(page.locator('main > section').count(), 4)
-        self.assertEqual(page.locator('h1').text_content(), 'קמפיינים עם יוצרי תוכן')
+        self.assertEqual(page.locator('h1').text_content(), 'יוצרי תוכן למותגים')
         self.assertIn('Partnership Ads', page.locator('.hero-description').inner_text())
         self.assertIn('יותר מ 100 יוצרי תוכן', page.locator('.hero-description').inner_text())
         self.assertIn('NOIZER', page.title())
@@ -65,11 +65,14 @@ class SiteTests(BrowserTestCase):
                 client_info = graph[page_info['hasPart']['@id']]
                 self.assertEqual(client_info['inLanguage'], language)
                 self.assertEqual(client_info['name'], section.locator('h2').text_content())
-                self.assertEqual(client_info['description'], section.locator('p').text_content())
                 brand = graph[client_info['mentions']['@id']]
                 self.assertEqual(brand['name'], 'Charlie Banana')
-                self.assertEqual(brand['name'], section.locator('bdi').text_content())
                 self.assertEqual(brand['url'], 'https://www.charliebanana.com/')
+                self.assertIn(brand['name'], client_info['description'])
+                logo = section.get_by_alt_text(brand['name'], exact=True)
+                expect(logo).to_be_visible()
+                expect(logo).to_have_js_property('naturalWidth', 616)
+                self.assertEqual(brand['logo'], 'https://noizer.co.il' + logo.get_attribute('src'))
 
     def test_search_metadata_sitemap_and_crawl_access(self):
         page = self.page(java_script_enabled=False)
