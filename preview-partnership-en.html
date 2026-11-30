@@ -5,8 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#1548ff">
   <meta name="robots" content="index, follow, max-image-preview:large">
-  <title>Partnership Ads with creators | NOIZER</title>
-  <meta name="description" content="NOIZER matches creators to your brief and coordinates creative. Run their content as Partnership Ads on Instagram and Facebook with creator permission.">
+  <title>Partnership Ads on Instagram and Facebook | NOIZER</title>
+  <meta name="description" content="Run creator content as Meta Partnership Ads on Instagram and Facebook. NOIZER matches creators to your brief and coordinates creative and publication.">
   <link rel="canonical" href="https://noizer.co.il/en/partnership-ads/">
   <link rel="alternate" hreflang="he" href="https://noizer.co.il/partnership-ads/">
   <link rel="alternate" hreflang="en" href="https://noizer.co.il/en/partnership-ads/">
@@ -15,16 +15,16 @@
   <meta property="og:site_name" content="NOIZER">
   <meta property="og:locale" content="en_US">
   <meta property="og:locale:alternate" content="he_IL">
-  <meta property="og:title" content="Partnership Ads with creators | NOIZER">
-  <meta property="og:description" content="NOIZER matches creators to your brief and coordinates creative. Run their content as Partnership Ads on Instagram and Facebook with creator permission.">
+  <meta property="og:title" content="Partnership Ads on Instagram and Facebook | NOIZER">
+  <meta property="og:description" content="Run creator content as Meta Partnership Ads on Instagram and Facebook. NOIZER matches creators to your brief and coordinates creative and publication.">
   <meta property="og:url" content="https://noizer.co.il/en/partnership-ads/">
   <meta property="og:image" content="https://noizer.co.il/assets/noizer-share.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="NOIZER">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Partnership Ads with creators | NOIZER">
-  <meta name="twitter:description" content="NOIZER matches creators to your brief and coordinates creative. Run their content as Partnership Ads on Instagram and Facebook with creator permission.">
+  <meta name="twitter:title" content="Partnership Ads on Instagram and Facebook | NOIZER">
+  <meta name="twitter:description" content="Run creator content as Meta Partnership Ads on Instagram and Facebook. NOIZER matches creators to your brief and coordinates creative and publication.">
   <meta name="twitter:image" content="https://noizer.co.il/assets/noizer-share.png">
   <meta name="twitter:image:alt" content="NOIZER">
   <link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+PHJlY3Qgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0IiByeD0iMTAiIGZpbGw9IiMxNTQ4ZmYiLz48cGF0aCBkPSJtMTUgNDggNS0zMmg5bDggMTggMy0xOGgxMGwtNSAzMmgtOWwtOC0xOC0zIDE4eiIgZmlsbD0id2hpdGUiLz48L3N2Zz4K" type="image/svg+xml">
@@ -40,6 +40,7 @@
   --paper: #fff;
   --subtle: #535a67;
   --line: #d5dae3;
+  --wash: #f3f6ff;
   --ease: cubic-bezier(.23,1,.32,1);
   --body: Rubik, Arial, sans-serif;
   --display: Karantina, Rubik, Arial, sans-serif;
@@ -58,7 +59,8 @@ button { cursor: pointer; }
 :focus-visible { outline: 3px solid var(--blue); outline-offset: 4px; }
 h1, h2, h3, p, figure { margin: 0; }
 h1, h2, h3 { text-wrap: balance; }
-h1, h2 { font: 700 3rem/.98 var(--display); }
+h1, h2 { font: 650 2rem/1.17 var(--body); letter-spacing: -.025em; }
+h1 bdi, h2 bdi, .hero-description bdi { white-space: nowrap; }
 p { text-wrap: pretty; }
 svg { display: block; }
 .shell { max-width: 1440px; margin-inline: auto; padding-inline: var(--gutter); }
@@ -180,26 +182,27 @@ svg { display: block; }
 }
 .hero {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-  gap: clamp(20px, 4vw, 64px);
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  gap: clamp(24px, 5vw, 72px);
   align-items: center;
-  padding-block: 40px 60px;
+  padding-block: clamp(28px, 5vw, 66px);
 }
-.hero h1 { font-size: clamp(58px, 7.4vw, 112px); }
-.hero h1 span { display: block; margin-top: .06em; }
+.hero h1, .campaign-hero h1 { font-size: clamp(36px, 5vw, 72px); line-height: 1.1; }
+.hero h1 { max-width: 14ch; }
+.hero h1 span { display: block; }
 .hero-description {
-  max-width: 48ch;
-  margin-top: 24px;
+  max-width: 55ch;
+  margin-top: 18px;
   color: var(--subtle);
-  font-size: clamp(16px, 1.5vw, 19px);
+  font-size: clamp(17px, 1.6vw, 20px);
 }
-.hero-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 20px; margin-top: 24px; }
+.hero-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 20px; margin-top: 20px; }
 .creator-link { font-size: 14px; font-weight: 500; }
 
-.services { background: var(--blue); color: white; padding-block: clamp(38px, 6vw, 84px); }
-.services :focus-visible, .campaign-contact :focus-visible { outline-color: white; }
+.services { background: var(--wash); padding-block: clamp(32px, 5vw, 70px); }
+.campaign-contact :focus-visible { outline-color: white; }
 .services h2, .campaign-contact h2, .service-steps h2, .ugc-formats h2, .usage-note h2, .service-faq h2 {
-  font-size: clamp(44px, 6vw, 76px);
+  font-size: clamp(26px, 3vw, 42px);
 }
 .legacy-anchor { display: block; }
 .service-list {
@@ -208,11 +211,12 @@ svg { display: block; }
   gap: 22px clamp(24px, 5vw, 74px);
   margin-top: 22px;
 }
-.service-list article { border-top: 1px solid #ffffff70; padding-top: 18px; }
-.service-list h3, .service-steps h3, .ugc-formats h3 { font: 700 clamp(30px, 4vw, 46px)/1 var(--display); }
+.service-list article { border-top: 1px solid var(--line); padding-top: 16px; }
+.service-list article:first-child { border-top-color: var(--blue); }
+.service-list h3, .service-steps h3, .ugc-formats h3 { font: 600 clamp(19px, 2vw, 26px)/1.3 var(--body); }
 .service-list h3 { text-align: start; }
 .service-list p { max-width: 42ch; margin-top: 8px; }
-.text-link { margin-top: 8px; font-weight: 500; }
+.text-link { margin-top: 4px; font-weight: 500; color: var(--blue); }
 
 .campaign-contact {
   display: grid;
@@ -249,20 +253,11 @@ svg { display: block; }
 .contact-form .button { justify-self: start; }
 #draft-note { margin-top: 0; }
 
-.campaign-hero { padding-block: clamp(32px, 6vw, 80px) clamp(34px, 5vw, 70px); }
-.campaign-format { margin-bottom: 18px; font-size: 14px; font-weight: 500; }
-.campaign-hero h1 { font-size: clamp(64px, 11vw, 150px); letter-spacing: -.015em; }
-.campaign-hero h1 span { color: var(--blue); }
-.campaign-hero-bottom {
-  display: grid;
-  grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr);
-  align-items: end;
-  gap: 20px 6vw;
-  margin-top: 28px;
-}
-.campaign-hero-bottom .hero-actions { margin-top: 0; }
-.campaign-lede { max-width: 62ch; font-size: clamp(16px, 1.6vw, 20px); }
-.campaign-definition { max-width: 62ch; margin-top: 12px; color: var(--subtle); }
+.campaign-hero { padding-block: clamp(28px, 5vw, 72px) clamp(34px, 5vw, 64px); }
+.campaign-hero h1 { max-width: 24ch; }
+.campaign-tagline { margin-top: 12px; color: var(--blue); font-size: 1.125rem; font-weight: 600; }
+.campaign-hero-bottom { margin-top: 14px; }
+.campaign-lede { max-width: 63ch; font-size: clamp(17px, 1.6vw, 20px); color: var(--subtle); }
 .service-steps, .ugc-formats {
   margin-block: 0 clamp(28px, 6vw, 76px);
   padding-top: 22px;
@@ -281,11 +276,10 @@ svg { display: block; }
 .ugc-formats {
   padding: clamp(24px, 5vw, 62px);
   border: 0;
-  background: var(--blue);
-  color: white;
+  border-top: 2px solid var(--blue);
+  background: var(--wash);
 }
-.ugc-formats li { border-top: 1px solid #ffffff70; padding-top: 18px; }
-.ugc-formats li p { color: #f4f6ff; }
+.ugc-formats li { border-top: 1px solid var(--line); padding-top: 16px; }
 .usage-note, .service-faq {
   display: grid;
   grid-template-columns: 1fr 1.5fr;
@@ -307,11 +301,11 @@ svg { display: block; }
 .service-faq details p { margin-bottom: 12px; color: var(--subtle); }
 
 .site-information { padding-block: clamp(24px, 5vw, 64px); }
-.site-information h1 { color: var(--blue); font-size: clamp(48px, 7vw, 84px); }
+.site-information h1 { color: var(--blue); font-size: clamp(32px, 5vw, 54px); }
 .site-information nav { display: flex; gap: 20px; margin-top: 18px; }
 .site-information nav a { display: inline-flex; align-items: center; min-height: 44px; }
 .site-information section { max-width: 70ch; margin-top: 32px; padding-top: 24px; border-top: 1px solid var(--line); }
-.site-information h2 { font-size: clamp(36px, 5vw, 52px); }
+.site-information h2 { font-size: clamp(24px, 3vw, 36px); }
 .site-information h3 { margin-top: 20px; font-size: 18px; }
 .site-information p { margin-top: 10px; overflow-wrap: anywhere; }
 
@@ -331,14 +325,12 @@ svg { display: block; }
   .hero {
     grid-template-columns: 1fr;
     align-items: start;
-    gap: 10px;
-    padding-block: 30px 24px;
+    gap: 20px;
+    padding-block: 22px 26px;
   }
-  .hero h1 { font-size: clamp(56px, 12vw, 86px); }
-  .service-list, .campaign-contact, .campaign-hero-bottom,
+  .hero h1, .campaign-hero h1 { font-size: clamp(32px, 7.8vw, 48px); }
+  .service-list, .campaign-contact,
   .service-steps ol, .ugc-formats ul, .usage-note, .service-faq { grid-template-columns: 1fr; }
-  .campaign-hero h1 { font-size: clamp(60px, 14vw, 94px); }
-  .campaign-format { font-size: 12px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -348,29 +340,31 @@ svg { display: block; }
 }
 
 /* Existing animated lettering and mascot. */
-.spray-art {position:relative;min-width:0;height:470px;isolation:isolate}
-.spray-wall {position:absolute;top:52px;left:10px;width:100%;transform:rotate(-7deg);z-index:2}
+.spray-art {
+  position: relative;
+  min-width: 0;
+  height: clamp(240px, 27vw, 380px);
+  isolation: isolate;
+  background: var(--wash);
+}
+.spray-wall {position:absolute;top:23%;left:7%;width:86%;transform:rotate(-6deg);z-index:2}
 .spray-line {display:block;width:max-content;max-width:100%;font-family:var(--hand);font-weight:400;line-height:1.45;white-space:nowrap;transform-origin:left center;clip-path:inset(0)}
-.spray-first {font-size:clamp(38px,4.35vw,64px)}
-.spray-second {font-size:clamp(39px,4.45vw,65px);color:var(--blue);margin-left:12px}
-.spray-third {font-size:clamp(25px,2.65vw,38px);margin-left:32px;margin-top:9px}
+.spray-first {font-size:clamp(27px,3.7vw,52px)}
+.spray-second {font-size:clamp(27px,3.7vw,52px);color:var(--blue);margin-left:12px}
+.spray-third {font-size:clamp(18px,2.2vw,31px);margin-left:26px;margin-top:6px}
 .art-splashes {position:absolute;inset:0;width:100%;height:100%;color:var(--blue);pointer-events:none}
-.art-note {position:absolute;left:70px;bottom:16px;font-family:var(--hand);font-size:17px;line-height:1.5;transform:rotate(-7deg)}
 .skip-animation {position:absolute;bottom:-18px;left:0;border:0;border-bottom:1px solid currentColor;color:var(--subtle);background:transparent;font-size:12px;padding:7px 0;direction:rtl}
 .skip-animation { min-height: 44px; }
 .skip-animation .inline-arrow { display: inline-block; vertical-align: middle; width: 15px; height: 15px; }
 html[lang=en] .skip-animation { direction: ltr; }
 .spraying .spray-line { clip-path: inset(-5% 100% -5% -5%); }
 /* Small back-view mascot; JavaScript shares one clock with the paint reveal. */
-.spray-character{--kid-rest-right:24px;--kid-rest-bottom:52px;position:absolute;right:var(--kid-rest-right);bottom:var(--kid-rest-bottom);width:68px;height:auto;z-index:3;pointer-events:none}
+.spray-character{--kid-rest-right:22px;--kid-rest-bottom:20px;position:absolute;right:var(--kid-rest-right);bottom:var(--kid-rest-bottom);width:58px;height:auto;z-index:3;pointer-events:none}
 .spraying .spray-character{left:0;top:0;right:auto;bottom:auto;will-change:transform}
 .paint-stream{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none;z-index:3}
 #paint-trail{opacity:0}
-@media(max-width:760px){.spray-character{--kid-rest-right:20px;--kid-rest-bottom:52px;width:58px}}
-@media(max-width:410px){.spray-character{--kid-rest-right:16px;width:54px}}
+@media(max-width:760px){.spray-character{--kid-rest-right:16px;--kid-rest-bottom:12px;width:43px}}
 @media(prefers-reduced-motion:reduce){.paint-stream{display:none!important}.spray-character{transform:none!important}}
-
-.spray-art .art-note{bottom:56px}
 
 @keyframes kid-wrist{0%,100%{transform:rotate(0)}50%{transform:rotate(-2deg)}}
 
@@ -378,35 +372,20 @@ html[lang=en] .skip-animation { direction: ltr; }
 .is-walking .kid-leg-right{transform-origin:106px 182px;animation:kid-step 240ms ease-in-out infinite alternate-reverse}
 @keyframes kid-step{from{transform:rotate(-9deg)}to{transform:rotate(9deg)}}
 
-.animation-controls{position:absolute;bottom:-18px;left:0;right:0;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.animation-controls{position:absolute;z-index:4;bottom:0;left:12px;right:12px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
 .animation-controls .skip-animation{position:static}
-@media(max-width:760px){.animation-controls{bottom:0;gap:8px}}
-@media(max-width:1050px){
-.spray-art {height:420px}
-.art-note {left:38px}
-}
 @media(max-width:760px){
-.spray-art {height:375px;width:100%;max-width:510px;margin:20px auto 0}
-.spray-wall {top:43px;left:8px}
-.spray-first {font-size:clamp(33px,7.6vw,56px)}
-.spray-second {font-size:clamp(34px,7.8vw,57px)}
-.spray-third {font-size:clamp(23px,5.1vw,33px)}
-.art-note {font-size:14px;bottom:16px;left:44px}
-.art-splashes {height:390px;top:-14px}
-.skip-animation {bottom:0;font-size:11px}
-}
-@media(max-width:410px){
-.spray-art {height:345px}
-.spray-wall {left:0;top:48px}
-.spray-third {margin-left:19px}
-.spray-second {margin-left:4px}
-.art-note {left:28px;font-size:13px}
+  .spray-art {height:clamp(155px, 40vw, 210px);width:100%;max-width:510px}
+  .spray-wall {top:12%;left:6%;width:88%}
+  .spray-first, .spray-second {font-size:clamp(23px,6.2vw,38px)}
+  .spray-second {margin-left:6px}
+  .spray-third {font-size:clamp(16px,4.4vw,24px);margin-left:14px}
 }
 
 /* Campaign illustration. */
 .campaign-visual{padding-block:12px 52px}
 .campaign-visual-heading{display:flex;align-items:baseline;justify-content:space-between;gap:22px;margin-bottom:24px}
-.campaign-visual-heading h2{font-size:clamp(40px,4vw,56px);line-height:1.05}
+.campaign-visual-heading h2{font-size:clamp(26px,3vw,42px)}
 .campaign-example-label{font-size:12px;color:var(--subtle);flex-shrink:0}
 .campaign-map{display:grid;grid-template-columns:minmax(0,1fr) 64px minmax(0,1.1fr) 64px minmax(0,1fr);align-items:center;gap:16px;background:#f1f4ff;padding:40px 30px;margin:0}
 .campaign-creators h3{font-size:14px;font-weight:500;margin-bottom:20px}
@@ -427,14 +406,14 @@ html[dir=rtl] .campaign-merge,html[dir=rtl] .campaign-forward{transform:scaleX(-
 .campaign-written-example{display:grid;grid-template-columns:1fr 2fr;gap:40px;align-items:start;padding-top:28px}
 .campaign-written-example h3{font-size:17px;font-weight:500;line-height:1.65}
 .campaign-written-example p{font-size:15px;line-height:1.9;max-width:760px;color:var(--subtle)}
-.campaign-permission{font-size:12px;color:var(--subtle);line-height:1.8;margin-top:20px}
+.campaign-permission{font-size:14px;color:var(--subtle);line-height:1.7;margin-top:20px}
 html[lang=en] .campaign-creators li>span,html[lang=en] .campaign-one>p,html[lang=en] .campaign-management h3{text-transform:uppercase}
 @media(max-width:1100px) and (min-width:761px){
-  .campaign-hero-bottom{gap:36px}.campaign-map{gap:12px;padding:30px 20px;grid-template-columns:minmax(0,1fr) 36px minmax(0,1fr) 36px minmax(0,1fr)}
+  .campaign-map{gap:12px;padding:30px 20px;grid-template-columns:minmax(0,1fr) 36px minmax(0,1fr) 36px minmax(0,1fr)}
   .campaign-creators li{display:block}.campaign-creators small{display:block;margin-top:4px}.campaign-management h3{font-size:32px}.campaign-management ul{font-size:13px}
 }
 @media(max-width:760px){
-  .campaign-visual{padding-block:0 32px}.campaign-visual-heading{display:block;margin-bottom:20px}.campaign-visual-heading h2{font-size:40px}
+  .campaign-visual{padding-block:0 32px}.campaign-visual-heading{display:block;margin-bottom:20px}
   .campaign-example-label{display:block;margin-top:12px}
   .campaign-map{grid-template-columns:minmax(0,1fr);gap:12px;padding:24px 16px}
   .campaign-creators h3{text-align:center;font-size:13px;margin-bottom:18px}
@@ -446,7 +425,7 @@ html[lang=en] .campaign-creators li>span,html[lang=en] .campaign-one>p,html[lang
   .campaign-forward,html[dir=rtl] .campaign-forward{width:52px;height:52px;justify-self:center;transform:rotate(90deg)}
   .campaign-management{text-align:center}.campaign-management h3{font-size:34px;margin-bottom:16px}.campaign-management ul{font-size:15px;gap:8px}
   .campaign-written-example{grid-template-columns:1fr;gap:10px;padding-top:24px}.campaign-written-example h3{font-size:16px}.campaign-written-example p{font-size:14px;line-height:1.9}
-  .campaign-permission{font-size:11px;margin-top:16px}
+  .campaign-permission{margin-top:16px}
 }
 
 </style>
@@ -485,8 +464,8 @@ html[lang=en] .campaign-creators li>span,html[lang=en] .campaign-one>p,html[lang
       "@type": "WebPage",
       "@id": "https://noizer.co.il/en/partnership-ads/#page",
       "url": "https://noizer.co.il/en/partnership-ads/",
-      "name": "Partnership Ads with creators | NOIZER",
-      "description": "NOIZER matches creators to your brief and coordinates creative. Run their content as Partnership Ads on Instagram and Facebook with creator permission.",
+      "name": "Partnership Ads on Instagram and Facebook | NOIZER",
+      "description": "Run creator content as Meta Partnership Ads on Instagram and Facebook. NOIZER matches creators to your brief and coordinates creative and publication.",
       "inLanguage": "en",
       "isPartOf": {
         "@id": "https://noizer.co.il/#website"
@@ -501,8 +480,8 @@ html[lang=en] .campaign-creators li>span,html[lang=en] .campaign-one>p,html[lang
       "@type": "Service",
       "@id": "https://noizer.co.il/en/partnership-ads/#service",
       "url": "https://noizer.co.il/en/partnership-ads/",
-      "name": "Partnership Ads with creators",
-      "description": "NOIZER matches creators to your brief and coordinates creative. Run their content as Partnership Ads on Instagram and Facebook with creator permission.",
+      "name": "Partnership Ads on Instagram and Facebook",
+      "description": "Run creator content as Meta Partnership Ads on Instagram and Facebook. NOIZER matches creators to your brief and coordinates creative and publication.",
       "provider": {
         "@id": "https://noizer.co.il/#noizer"
       }
@@ -522,10 +501,10 @@ html[lang=en] .campaign-creators li>span,html[lang=en] .campaign-one>p,html[lang
   </header>
   <main id="main" tabindex="-1" class="campaign-page shell">
     <section class="campaign-hero" aria-labelledby="partnership-title">
-      <div class="campaign-format" lang="en">Partnership Ads / Instagram + Facebook</div>
-      <h1 id="partnership-title">One brief.<br><span>More voices.</span></h1>
+      <h1 id="partnership-title">Partnership Ads with content creators</h1>
+      <p class="campaign-tagline">One brief. More voices.</p>
       <div class="campaign-hero-bottom">
-        <div><p class="campaign-lede">Give your campaign more than one creative angle. We find the right people from our community of more than 100 content creators and coordinate the brief. You run the ads.</p><p class="campaign-definition">Partnership Ads let you promote creator content with both the creator and the brand identified in the ad, with permission on Instagram and Facebook.</p></div>
+        <p class="campaign-lede">We match creators to your brand and coordinate the content. Your team promotes it on Instagram and Facebook with the creators’ permission, through Meta Ads Manager.</p>
         <div id="partnership-contact" tabindex="-1">
         <div class="hero-actions">
           <a class="button button-blue" href="https://noizer.co.il/en/?service=partnership-ads#contact">Let’s build a campaign <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 5 5 19M5 5v14h14"/></svg></a>
@@ -535,7 +514,7 @@ html[lang=en] .campaign-creators li>span,html[lang=en] .campaign-one>p,html[lang
       </div>
     </section>
     <section class="service-steps" aria-labelledby="steps-title">
-      <h2 id="steps-title">From brief to campaign</h2>
+      <h2 id="steps-title">How Partnership Ads work</h2>
       <ol>
         <li><h3>Find the right voices</h3><p>Tell us the goal, audience and tone. We suggest creators who fit the brief.</p></li>
         <li><h3>Coordinate the creative</h3><p>We agree on the brief and content with the creators and coordinate approvals and publication.</p></li>
@@ -543,8 +522,8 @@ html[lang=en] .campaign-creators li>span,html[lang=en] .campaign-one>p,html[lang
       </ol>
     </section>
     <section class="campaign-visual" id="campaign-example" aria-labelledby="campaign-map-title">
-      <div class="campaign-visual-heading"><h2 id="campaign-map-title">One brief. Multiple voices.</h2><span class="campaign-example-label">Illustrative campaign</span></div>
-      <figure class="campaign-map" aria-label="One brief. Multiple voices.">
+      <div class="campaign-visual-heading"><h2 id="campaign-map-title">See how a product launch could work</h2><span class="campaign-example-label">Illustrative campaign</span></div>
+      <figure class="campaign-map" aria-label="See how a product launch could work">
         <div class="campaign-creators"><h3>The creator lineup</h3><ul><li><span>Creator A</span><small>Another style</small></li><li><span>Creator B</span><small>Another angle</small></li><li><span>Creator C</span><small>Another voice</small></li></ul></div>
         <svg class="campaign-merge" viewBox="0 0 80 210" aria-hidden="true"><path d="M3 24C42 24 34 105 74 105M3 105H74M3 186C42 186 34 105 74 105M63 94L75 105 63 116"/></svg><svg class="campaign-merge-mobile" viewBox="0 0 300 64" aria-hidden="true"><path d="M48 2C48 32 150 24 150 58M150 2V58M252 2C252 32 150 24 150 58M140 48L150 60 160 48"/></svg>
         <div class="campaign-one"><p>One<br>campaign.</p><span>Several ads. One direction.</span></div>
@@ -558,8 +537,9 @@ html[lang=en] .campaign-creators li>span,html[lang=en] .campaign-one>p,html[lang
       <p>Meta reports a 19% reduction in cost per action (CPA) when Partnership Ads are combined with Advantage+ catalog ads. Results vary by campaign. <a href="https://eventsmanager.facebook.com/business/ads/meta-advantage-plus/catalog-ads#:~:text=19%25%20reduction%20in%20cost%20per%20action" hreflang="en" target="_blank" rel="external noopener noreferrer" aria-label="Read the Meta report, opens in a new tab">Read the Meta report</a>.</p>
     </aside>
     <section class="service-faq" aria-labelledby="faq-title">
-      <h2 id="faq-title">Good to know</h2>
+      <h2 id="faq-title">Partnership Ads FAQ</h2>
       <div>
+        <details><summary>What does a Partnership Ad look like?</summary><p>The ad can show both the brand and the creator. It’s published as an ad in Meta’s system with the creator’s permission to use their identity and content.</p></details>
         <details><summary>Does a Collab post give us permission to run an ad?</summary><p>A Collab post is an organic collaboration. To run a Partnership Ad, you need separate permission from the creator through Meta.</p></details>
         <details><summary>Who manages the media budget?</summary><p>Your brand or agency manages the media budget, targeting and reporting in Meta Ads Manager. We handle creator matching and content coordination.</p></details>
         <details><summary>What if we only need creative?</summary><p>You can order <a href="https://noizer.co.il/en/ugc/">UGC production</a> for your own channels under the usage terms we agree on.</p></details>

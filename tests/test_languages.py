@@ -98,6 +98,6 @@ class LanguageTests(test_site.BrowserTestCase):
                 page.set_content((Path(__file__).resolve().parents[1] / filename).read_text())
                 page.evaluate('document.fonts.ready')
                 self.assertEqual(page.locator('html').get_attribute('lang'), 'en')
-                self.assertTrue(page.evaluate('document.fonts.check("700 32px Karantina")'))
+                self.assertTrue(page.evaluate('document.fonts.check("650 32px Rubik")'))
                 self.assertEqual(requests, [])
                 page.close()

@@ -36,7 +36,8 @@ class SiteTests(BrowserTestCase):
         self.assertEqual(page.locator('html').get_attribute('dir'), 'rtl')
         self.assertEqual(page.locator('h1').count(), 1)
         self.assertEqual(page.locator('main > section').count(), 3)
-        self.assertIn('Partnership Ads', page.locator('h1').inner_text())
+        self.assertEqual(page.locator('h1').text_content(), 'קמפיינים עם יוצרי תוכן')
+        self.assertIn('Partnership Ads', page.locator('.hero-description').inner_text())
         self.assertIn('יותר מ 100 יוצרי תוכן', page.locator('.hero-description').inner_text())
         self.assertIn('NOIZER', page.title())
         data = json.loads(page.locator('script[type="application/ld+json"]').inner_text())
@@ -74,7 +75,7 @@ class SiteTests(BrowserTestCase):
         self.assertIn('Sitemap: ' + canonical + 'sitemap.xml', robots)
 
     def test_intro_can_be_skipped_and_does_not_replay_on_refresh(self):
-        page = self.page()
+        page = self.page(viewport={'width': 390, 'height': 844})
         page.goto(URL)
         self.assertTrue(page.locator('#skip-animation').is_visible())
         self.assertIn('spraying', page.locator('#spray-art').get_attribute('class'))
@@ -197,7 +198,7 @@ class SiteTests(BrowserTestCase):
                 page.evaluate('document.fonts.ready')
                 self.assertEqual(page.locator('body').evaluate('(el) => getComputedStyle(el).backgroundColor'), 'rgb(255, 255, 255)')
                 self.assertEqual(page.locator('.blue').first.evaluate('(el) => getComputedStyle(el).color'), 'rgb(21, 72, 255)')
-                self.assertTrue(page.evaluate('document.fonts.check("700 32px Karantina")'))
+                self.assertTrue(page.evaluate('document.fonts.check("650 32px Rubik")'))
                 self.assertFalse(page.evaluate('document.documentElement.scrollWidth > innerWidth'))
                 self.assertTrue(page.locator('#contact-form').is_visible())
                 self.assertEqual(requests, [])
