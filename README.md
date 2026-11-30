@@ -22,3 +22,7 @@ Netlify מפרסם את `public/` מהענף `main` ללא פקודת בנייה
 סדרת בדיקות Playwright רצה מול `http://127.0.0.1:4173/` באמצעות `python -m unittest discover -s tests`. קישורי העוגן הקודמים בדפי הבית נשמרים לצורך תאימות אחורה. הפניות מהדומיינים הישנים נשמרות ב `_redirects`.
 
 גרסת הבסיס המאושרת נשמרת בתג `v1.2.0-baseline`. היסטוריית האתר וחומרי הדוגמה הקודמים נשמרים. עובדות העסק והעיצוב מפורטות ב `PRODUCT.md` וב `DESIGN.md`. הנחיות העבודה בסקילי העיצוב נמצאות ב `AGENTS.md`.
+
+## ארכיון עמוד הבאנרים
+
+הגרסה האחרונה של עמוד הבאנרים, בעברית ובאנגלית, שמורה מחוץ לגרסה המתפרסמת בתג [archive-banner-site](https://github.com/Danielkoren12/noizer/tree/archive-banner-site). העותק כולל את קובצי המקור, הסרטונים והתמונות. אפשר [להוריד את הארכיון](https://github.com/Danielkoren12/noizer/archive/refs/tags/archive-banner-site.zip), לחלץ אותו ולפתוח את `preview.html` לעברית או את `preview-en.html` לאנגלית.

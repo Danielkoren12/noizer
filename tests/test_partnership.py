@@ -14,7 +14,13 @@ class PartnershipTests(test_site.BrowserTestCase):
             self.assertIn(disclosure, page.locator('.campaign-permission').inner_text().lower())
             note = page.locator('.research-note')
             self.assertIn('19%', note.inner_text())
-            self.assertTrue(note.locator('a').get_attribute('href').startswith('https://about.fb.com/'))
+            self.assertIn('Advantage+', note.inner_text())
+            source = note.locator('a')
+            self.assertEqual(source.get_attribute('href').split('#')[0],
+                             'https://eventsmanager.facebook.com/business/ads/meta-advantage-plus/catalog-ads')
+            expect(source).to_have_attribute('hreflang', 'en')
+            expect(source).to_have_attribute('target', '_blank')
+            self.assertIn('noopener', source.get_attribute('rel').split())
             summary = page.locator('.service-faq summary').first
             summary.focus()
             page.keyboard.press('Enter')
