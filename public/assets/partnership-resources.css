@@ -1,0 +1,11 @@
+
+.pa-guide{max-width:960px}.pa-guide .guide-intro p,.pa-guide section>p{max-width:72ch}.pa-guide h1 bdi{white-space:normal}
+.pa-related{display:flex;flex-wrap:wrap;align-items:center;gap:.8em 1.4em;margin-top:22px}.pa-related a:not(.button){color:var(--blue)}
+.pa-steps{padding:0;list-style:none;counter-reset:steps;margin-top:20px}.pa-steps>li{counter-increment:steps;position:relative;padding-block:15px 16px;padding-inline-start:54px;border-block-start:1px solid var(--line)}
+.pa-steps>li::before{content:counter(steps,decimal-leading-zero);position:absolute;inset-inline-start:0;top:17px;color:var(--blue);font-weight:700;font-size:.98rem}
+.pa-steps p{margin-top:6px}.pa-steps h3{font-size:1.14rem}
+.pa-check{padding-inline-start:1.4em;display:grid;gap:10px}.pa-guide .pa-callout{padding-block-start:24px;border-block-start:1px solid var(--line)}.pa-guide .pa-cta{font-weight:700}
+.pa-note{color:var(--subtle);font-size:.9rem}
+.site-header.pa-header .main-nav{grid-column:2/4;justify-self:end}
+@media(max-width:680px){.site-header.pa-header .main-nav{grid-column:auto;justify-self:auto}.pa-steps>li{padding-inline-start:39px}}
+

@@ -70,4 +70,18 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://noizer.co.il/en/guides/choose-content-creators/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://noizer.co.il/guides/choose-content-creators/"/>
   </url>
+  <url>
+    <loc>https://noizer.co.il/partnership-ads/how-to-run/</loc>
+    <lastmod>2026-12-04</lastmod>
+    <xhtml:link rel="alternate" hreflang="he" href="https://noizer.co.il/partnership-ads/how-to-run/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://noizer.co.il/en/partnership-ads/how-to-run/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://noizer.co.il/partnership-ads/how-to-run/"/>
+  </url>
+  <url>
+    <loc>https://noizer.co.il/en/partnership-ads/how-to-run/</loc>
+    <lastmod>2026-12-04</lastmod>
+    <xhtml:link rel="alternate" hreflang="he" href="https://noizer.co.il/partnership-ads/how-to-run/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://noizer.co.il/en/partnership-ads/how-to-run/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://noizer.co.il/partnership-ads/how-to-run/"/>
+  </url>
 </urlset>

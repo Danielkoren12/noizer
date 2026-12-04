@@ -7,10 +7,11 @@ OUTPUT = ROOT / 'public'
 PUBLIC_FILES = [
     'index.html', 'en/index.html',
     'partnership-ads/index.html', 'en/partnership-ads/index.html',
+    'partnership-ads/how-to-run/index.html', 'en/partnership-ads/how-to-run/index.html',
     'ugc/index.html', 'en/ugc/index.html',
     'guides/choose-content-creators/index.html', 'en/guides/choose-content-creators/index.html',
     'site-information/index.html', 'en/site-information/index.html',
-    'styles.css', 'app.js', 'robots.txt', 'sitemap.xml', '_redirects',
+    'styles.css', 'assets/partnership-resources.css', 'app.js', 'robots.txt', 'sitemap.xml', '_redirects',
 ]
 ASSET_TYPES = {'.ttf', '.woff', '.woff2', '.svg', '.png', '.jpg', '.jpeg', '.webp', '.avif', '.mp4', '.webm', '.txt'}
 
