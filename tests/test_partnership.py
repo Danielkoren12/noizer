@@ -25,7 +25,14 @@ class PartnershipTests(test_site.BrowserTestCase):
             summary.focus()
             page.keyboard.press('Enter')
             expect(page.locator('.service-faq details').first.locator('p')).to_be_visible()
-            self.assertEqual(page.locator('.service-faq a').get_attribute('href'), '/' + prefix + 'ugc/')
+            self.assertEqual(page.locator('.service-faq details a').get_attribute('href'), '/' + prefix + 'ugc/')
+            guide_path = '/' + prefix + 'partnership-ads/how-to-run/'
+            guide = page.locator(f'.service-faq a[href="{guide_path}"]')
+            expect(guide).to_be_visible()
+            with page.expect_navigation() as navigation:
+                guide.click()
+            self.assertTrue(navigation.value.ok)
+            self.assertEqual(urlsplit(page.url).path, guide_path)
 
     def test_cta_presets_contact_form_in_both_languages(self):
         page = self.page(reduced_motion='reduce')
