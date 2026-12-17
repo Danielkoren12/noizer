@@ -177,7 +177,20 @@ svg { display: block; }
   padding-block: 16px 22px;
 }
 .client-strip h2 { font-size: 1rem; color: var(--subtle); }
-.client-strip img { display: block; width: clamp(128px, 12vw, 170px); height: auto; }
+.client-logos {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  align-items: center;
+  justify-items: center;
+  gap: 8px clamp(20px, 3vw, 40px);
+  width: min(100%, 620px);
+}
+.client-logos img { display: block; width: 100%; max-width: 156px; height: 52px; object-fit: contain; }
+.client-logos img[alt="EcoSupp"] { max-width: 125px; }
+.client-logos img[alt="LAYA"] { max-width: 88px; }
+@media (max-width: 480px) {
+  .client-logos { grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: 330px; }
+}
 
 .services { background: var(--wash); padding-block: clamp(32px, 5vw, 70px); }
 .campaign-contact :focus-visible { outline-color: white; }

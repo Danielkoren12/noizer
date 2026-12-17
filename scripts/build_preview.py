@@ -43,6 +43,9 @@ def build(language='he', page='home'):
         ('href', 'favicon.svg', 'image/svg+xml'),
         ('href', 'favicon-96.png', 'image/png'),
         ('src', 'clients/charlie-banana.png', 'image/png'),
+        ('src', 'clients/simtlv.svg', 'image/svg+xml'),
+        ('src', 'clients/ecosupp.svg', 'image/svg+xml'),
+        ('src', 'clients/laya.png', 'image/png'),
     ]:
         reference = f'{attribute}="assets/{filename}"'
         if reference in html:

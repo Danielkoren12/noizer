@@ -108,11 +108,14 @@
       "@type": "WebPageElement",
       "@id": "https://noizer.co.il/#clients",
       "name": "מותגים שעושים איתנו רעש",
-      "description": "Charlie Banana היא לקוחה של NOIZER.",
+      "description": "NOIZER עובדת עם Charlie Banana, SIMTLV, EcoSupp ו-LAYA.",
       "inLanguage": "he",
-      "mentions": {
-        "@id": "https://noizer.co.il/#charlie-banana"
-      }
+      "mentions": [
+        { "@id": "https://noizer.co.il/#charlie-banana" },
+        { "@id": "https://noizer.co.il/#simtlv" },
+        { "@id": "https://noizer.co.il/#ecosupp" },
+        { "@id": "https://noizer.co.il/#laya" }
+      ]
     },
     {
       "@type": "Brand",
@@ -120,6 +123,27 @@
       "name": "Charlie Banana",
       "url": "https://www.charliebanana.com/",
       "logo": "https://noizer.co.il/assets/clients/charlie-banana.png"
+    },
+    {
+      "@type": "Brand",
+      "@id": "https://noizer.co.il/#simtlv",
+      "name": "SIMTLV",
+      "url": "https://app.simtlv.co.il/",
+      "logo": "https://noizer.co.il/assets/clients/simtlv.svg"
+    },
+    {
+      "@type": "Brand",
+      "@id": "https://noizer.co.il/#ecosupp",
+      "name": "EcoSupp",
+      "url": "https://ecosupp.co.il/",
+      "logo": "https://noizer.co.il/assets/clients/ecosupp.svg"
+    },
+    {
+      "@type": "Brand",
+      "@id": "https://noizer.co.il/#laya",
+      "name": "LAYA",
+      "url": "https://www.layavision.com/",
+      "logo": "https://noizer.co.il/assets/clients/laya.png"
     }
   ]
 }
@@ -195,7 +219,12 @@
     <section class="client-strip shell" id="clients" aria-labelledby="clients-title">
       <div class="client-strip-content">
         <h2 id="clients-title">מותגים שעושים איתנו רעש</h2>
-        <img src="/assets/clients/charlie-banana.png" width="616" height="256" alt="Charlie Banana" lang="en" decoding="async">
+        <div class="client-logos">
+            <img src="/assets/clients/charlie-banana.png" width="616" height="256" alt="Charlie Banana" lang="en" decoding="async">
+            <img src="/assets/clients/simtlv.svg" width="1836" height="612" alt="SIMTLV" lang="en" decoding="async">
+            <img src="/assets/clients/ecosupp.svg" width="146" height="28" alt="EcoSupp" lang="en" decoding="async">
+            <img src="/assets/clients/laya.png" width="146" height="71" alt="LAYA" lang="en" decoding="async">
+        </div>
       </div>
     </section>
     <section class="services" aria-labelledby="services-title">

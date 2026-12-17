@@ -65,14 +65,17 @@ class SiteTests(BrowserTestCase):
                 client_info = graph[page_info['hasPart']['@id']]
                 self.assertEqual(client_info['inLanguage'], language)
                 self.assertEqual(client_info['name'], section.locator('h2').text_content())
-                brand = graph[client_info['mentions']['@id']]
-                self.assertEqual(brand['name'], 'Charlie Banana')
-                self.assertEqual(brand['url'], 'https://www.charliebanana.com/')
-                self.assertIn(brand['name'], client_info['description'])
-                logo = section.get_by_alt_text(brand['name'], exact=True)
-                expect(logo).to_be_visible()
-                expect(logo).to_have_js_property('naturalWidth', 616)
-                self.assertEqual(brand['logo'], 'https://noizer.co.il' + logo.get_attribute('src'))
+                brands = [graph[item['@id']] for item in client_info['mentions']]
+                self.assertEqual([brand['name'] for brand in brands],
+                                 ['Charlie Banana', 'SIMTLV', 'EcoSupp', 'LAYA'])
+                self.assertEqual(section.locator('img').count(), len(brands))
+                for brand in brands:
+                    self.assertIn(brand['name'], client_info['description'])
+                    logo = section.get_by_alt_text(brand['name'], exact=True)
+                    expect(logo).to_be_visible()
+                    logo.evaluate('image => image.decode()')
+                    self.assertGreater(logo.evaluate('image => image.naturalWidth'), 0)
+                    self.assertEqual(brand['logo'], 'https://noizer.co.il' + logo.get_attribute('src'))
 
     def test_search_metadata_sitemap_and_crawl_access(self):
         page = self.page(java_script_enabled=False)
