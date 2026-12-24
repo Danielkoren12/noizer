@@ -9,6 +9,7 @@ PUBLIC_FILES = [
     'partnership-ads/index.html', 'en/partnership-ads/index.html',
     'partnership-ads/how-to-run/index.html', 'en/partnership-ads/how-to-run/index.html',
     'ugc/index.html', 'en/ugc/index.html',
+    'portfolio/simtlv/index.html', 'en/portfolio/simtlv/index.html',
     'portfolio/charlie-banana/index.html', 'en/portfolio/charlie-banana/index.html',
     'assets/portfolio/portfolio.css', 'assets/portfolio/portfolio.js',
     'guides/choose-content-creators/index.html', 'en/guides/choose-content-creators/index.html',

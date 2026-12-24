@@ -97,7 +97,8 @@ class SiteTests(BrowserTestCase):
                  'site-information/', 'en/site-information/',
                  'guides/choose-content-creators/', 'en/guides/choose-content-creators/',
                  'partnership-ads/how-to-run/', 'en/partnership-ads/how-to-run/',
-                 'portfolio/charlie-banana/', 'en/portfolio/charlie-banana/']
+                 'portfolio/charlie-banana/', 'en/portfolio/charlie-banana/',
+                 'portfolio/simtlv/', 'en/portfolio/simtlv/']
         self.assertEqual([el.text for el in sitemap.findall('s:url/s:loc', ns)], [canonical + path for path in paths])
         with urllib.request.urlopen(URL + 'robots.txt') as response:
             robots = response.read().decode()
