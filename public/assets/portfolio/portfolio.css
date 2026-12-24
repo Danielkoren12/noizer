@@ -1,0 +1,32 @@
+/* Charlie Banana portfolio: scoped to the new portfolio pages. */
+.portfolio-page .portfolio-breadcrumb{font-size:13px;color:var(--subtle);display:flex;align-items:center;gap:8px;margin-top:18px}
+.portfolio-breadcrumb a{color:var(--blue);text-decoration:underline;text-underline-offset:4px}
+.portfolio-intro{padding-block:30px 34px;display:grid;grid-template-columns:minmax(0,1.5fr) minmax(160px,.5fr);gap:30px;align-items:center}
+.portfolio-eyebrow{color:var(--blue);font-weight:600;font-size:13px;letter-spacing:.08em;text-transform:uppercase;display:flex;align-items:center;gap:8px}
+.portfolio-eyebrow:before{content:"";height:2px;width:24px;background:var(--blue)}
+.portfolio-intro h1{font-size:clamp(39px,5.3vw,72px);line-height:1.09;letter-spacing:-.035em;font-weight:750;margin:12px 0 16px}
+.portfolio-intro p{font-size:clamp(16px,1.5vw,19px);color:var(--subtle);max-width:750px;line-height:1.75}
+.portfolio-logo{display:flex;align-items:center;justify-content:center;padding:32px 20px;border-inline-start:1px solid var(--line)}
+.portfolio-logo img{width:100%;max-width:240px;height:auto}
+.portfolio-section-label{border-top:1px solid var(--line);display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:23px 0 17px}
+.portfolio-section-label h2{font-size:24px;font-weight:650;letter-spacing:-.02em}
+.portfolio-section-label p{font-size:13px;color:var(--subtle)}
+.portfolio-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(12px,2.4vw,35px);align-items:start}
+.portfolio-work{min-width:0}
+.portfolio-device{background:#141821;padding:6px;border-radius:30px;box-shadow:0 12px 28px #18213625;border:1px solid #373b46;max-width:280px;margin:auto}
+.portfolio-screen{position:relative;overflow:hidden;border-radius:24px;aspect-ratio:9/16;background:#080b11}
+.portfolio-screen video{display:block;width:100%;height:100%;object-fit:contain;background:#000}
+.portfolio-play{position:absolute;inset:0;display:grid;place-items:center;border:0;background:linear-gradient(0deg,#0003,transparent 35%);color:white}
+.portfolio-play:focus-visible{outline-offset:-5px}
+.portfolio-play-icon{width:64px;height:64px;border-radius:50%;display:grid;place-items:center;background:#fff;border:1px solid #ffffff9c;box-shadow:0 8px 28px #0004;transition:transform .18s}
+.portfolio-play-icon:after{content:"";border-top:12px solid transparent;border-bottom:12px solid transparent;border-left:18px solid var(--blue);margin-left:5px}
+@media (hover:hover){.portfolio-play:hover .portfolio-play-icon{transform:scale(1.08)}}
+.portfolio-play:active .portfolio-play-icon{transform:scale(.96)}
+.portfolio-fallback{display:block;text-align:center;padding:4px;font-size:13px;color:var(--blue)}
+.portfolio-cta{margin-top:52px;padding-block:30px;display:flex;align-items:center;justify-content:space-between;gap:20px;border-top:1px solid var(--line)}
+.portfolio-cta h2{font-size:27px;margin-bottom:4px;letter-spacing:-.025em}
+.portfolio-cta p{color:var(--subtle)}
+.portfolio-swipe{display:none}
+@media(max-width:950px){.portfolio-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:25px 36px}.portfolio-device{max-width:260px}.portfolio-intro{padding-top:20px}.portfolio-intro p{font-size:16px}}
+@media(max-width:560px){.portfolio-intro{display:flex;flex-direction:column;align-items:start;gap:12px;padding-block:18px 24px}.portfolio-logo{order:-1;border:0;padding:0;justify-content:start}.portfolio-logo img{width:126px}.portfolio-intro h1{font-size:clamp(33px,10vw,42px);margin:10px 0 12px}.portfolio-intro p{font-size:16px}.portfolio-section-label h2{font-size:21px}.portfolio-section-label p{display:none}.portfolio-section-label .portfolio-swipe{display:inline;font-size:12px;color:var(--subtle)}.portfolio-grid{display:grid;grid-auto-flow:column;grid-template-columns:none;grid-auto-columns:minmax(220px,76%);gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;padding:0 2px 15px;scrollbar-color:#b1b8c5 transparent}.portfolio-work{scroll-snap-align:start}.portfolio-device{width:100%;max-width:none}.portfolio-cta{align-items:start;flex-direction:column;margin-top:26px}.portfolio-cta h2{font-size:24px}}
+@media (prefers-reduced-motion:reduce){.portfolio-play-icon{transition:none}}
