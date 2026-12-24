@@ -11,9 +11,10 @@
       v.controls = true;
       play.hidden = true;
       v.focus();
-      v.play().catch(() => { fallback.hidden = false; });
+      v.play().catch((error) => { if (error.name !== 'AbortError') fallback.hidden = false; });
     });
     v.addEventListener('play', () => {
+      fallback.hidden = true;
       for (const other of videos) if (other !== v) other.pause();
     });
     v.addEventListener('error', () => { fallback.hidden = false; });
