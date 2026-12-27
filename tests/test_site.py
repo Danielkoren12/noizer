@@ -38,7 +38,7 @@ class SiteTests(BrowserTestCase):
         self.assertEqual(page.locator('main > section').count(), 4)
         self.assertEqual(page.locator('h1').text_content(), 'יוצרי תוכן למותגים')
         self.assertIn('Partnership Ads', page.locator('.hero-description').inner_text())
-        self.assertIn('יותר מ 100 יוצרי תוכן', page.locator('.hero-description').inner_text())
+        self.assertIn('מאות יוצרי תוכן', page.locator('.hero-description').inner_text())
         self.assertIn('NOIZER', page.title())
         data = json.loads(page.locator('script[type="application/ld+json"]').inner_text())
         self.assertEqual(data['@graph'][0]['email'], 'daniel@noizer.co.il')
